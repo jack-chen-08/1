@@ -1,0 +1,3 @@
+AC2 drift= 0 position= 42.4 refresh_calls= 1 seek_calls= [["seek",42.4]] state= playing
+AC3 cached= 1 resent= 1 seq= [["report","ep-1",13],["report","ep-1",12]] store= []
+AC4 code= EXTERNAL_HOSTED host_calls= 0 state= idle track= null

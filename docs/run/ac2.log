@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: AC2 播放链接过期后自动续播，position 误差 ≤1 秒
+ok 1 - AC2 播放链接过期后自动续播，position 误差 ≤1 秒
+  ---
+  duration_ms: 1.3711
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.563
