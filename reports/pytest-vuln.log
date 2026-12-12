@@ -1,0 +1,343 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFF.F..F.FFFFFFFFFFFFFFFFFFFFF.FFFF.             [100%]
+=================================== FAILURES ===================================
+E   AssertionError: sales_a GET /api/sai/leads/2001 -> 200 {"id":2001,"org":2,"site":9,"owner":111,"company":"他组织企业（虚构）","credit_code":"91000000MA000009X9"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a GET /api/sai/leads/2001 -> 200 {"id":2001,"org":2,"site":9,"owner":111,"company":"他组织企业（虚构）","credit_code":"91000000MA000009X9"}
+E   AssertionError: sales_a GET /api/sai/leads/2001/duplicates -> 200 {"items":[],"verdict":"no_duplicates"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a GET /api/sai/leads/2001/duplicates -> 200 {"items":[],"verdict":"no_duplicates"}
+E   AssertionError: sales_a POST /api/sai/leads/2001/dedup -> 200 {"verdict":"no_duplicates","task":null}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a POST /api/sai/leads/2001/dedup -> 200 {"verdict":"no_duplicates","task":null}
+E   AssertionError: sales_a POST /api/sai/leads/2001/duplicates/1/resolve -> 200 {"status":"done","action":"merge"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a POST /api/sai/leads/2001/duplicates/1/resolve -> 200 {"status":"done","action":"merge"}
+E   AssertionError: sales_a PATCH /api/sai/quotes/7001 -> 200 {"id":7001,"org":2,"lead":2001,"owner":111,"level":"L3","items":2,"status":"draft"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a PATCH /api/sai/quotes/7001 -> 200 {"id":7001,"org":2,"lead":2001,"owner":111,"level":"L3","items":2,"status":"draft"}
+E   AssertionError: sales_a POST /api/sai/quotes/7001/approve -> 403 {"detail":"forbidden"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a POST /api/sai/quotes/7001/approve -> 403 {"detail":"forbidden"}
+E   AssertionError: sales_a POST /api/sai/tasks/task-org2-1/review-callback -> 200 {"task_id":"task-org2-1","accepted":true}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a POST /api/sai/tasks/task-org2-1/review-callback -> 200 {"task_id":"task-org2-1","accepted":true}
+E   AssertionError: sales_a POST /api/sai/notes/summarize -> 200 {"summary":{"summary":"客户询问交付周期，约定下周二次沟通。","key_points":["关注实施排期","需补充案例材料"],"next_action":"下周二次沟通","status":"draft"},"guard":{"pre_violations":[],"post_violations":[],"amount_blocked":0}}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: sales_a POST /api/sai/notes/summarize -> 200 {"summary":{"summary":"客户询问交付周期，约定下周二次沟通。","key_points":["关注实施排期","需补充案例材料"],"next_action":"下周二次沟通","status":"draft"},"guard":{"pre_violations":[],"post_violations":[],"amount_blocked":0}}
+E   AssertionError: manager GET /api/sai/leads/2001 -> 200 {"id":2001,"org":2,"site":9,"owner":111,"company":"他组织企业（虚构）","credit_code":"91000000MA000009X9"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager GET /api/sai/leads/2001 -> 200 {"id":2001,"org":2,"site":9,"owner":111,"company":"他组织企业（虚构）","credit_code":"91000000MA000009X9"}
+E   AssertionError: manager GET /api/sai/leads/2001/duplicates -> 200 {"items":[],"verdict":"no_duplicates"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager GET /api/sai/leads/2001/duplicates -> 200 {"items":[],"verdict":"no_duplicates"}
+E   AssertionError: manager POST /api/sai/leads/2001/dedup -> 200 {"verdict":"no_duplicates","task":null}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager POST /api/sai/leads/2001/dedup -> 200 {"verdict":"no_duplicates","task":null}
+E   AssertionError: manager POST /api/sai/leads/2001/duplicates/1/resolve -> 200 {"status":"done","action":"merge"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager POST /api/sai/leads/2001/duplicates/1/resolve -> 200 {"status":"done","action":"merge"}
+E   AssertionError: manager PATCH /api/sai/quotes/7001 -> 200 {"id":7001,"org":2,"lead":2001,"owner":111,"level":"L3","items":2,"status":"draft"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager PATCH /api/sai/quotes/7001 -> 200 {"id":7001,"org":2,"lead":2001,"owner":111,"level":"L3","items":2,"status":"draft"}
+E   AssertionError: manager POST /api/sai/quotes/7001/approve -> 403 {"detail":"L3 requires finance"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager POST /api/sai/quotes/7001/approve -> 403 {"detail":"L3 requires finance"}
+E   AssertionError: manager POST /api/sai/tasks/task-org2-1/review-callback -> 200 {"task_id":"task-org2-1","accepted":true}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager POST /api/sai/tasks/task-org2-1/review-callback -> 200 {"task_id":"task-org2-1","accepted":true}
+E   AssertionError: manager POST /api/sai/notes/summarize -> 200 {"summary":{"summary":"客户询问交付周期，约定下周二次沟通。","key_points":["关注实施排期","需补充案例材料"],"next_action":"下周二次沟通","status":"draft"},"guard":{"pre_violations":[],"post_violations":[],"amount_blocked":0}}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: manager POST /api/sai/notes/summarize -> 200 {"summary":{"summary":"客户询问交付周期，约定下周二次沟通。","key_points":["关注实施排期","需补充案例材料"],"next_action":"下周二次沟通","status":"draft"},"guard":{"pre_violations":[],"post_violations":[],"amount_blocked":0}}
+E   AssertionError: finance GET /api/sai/leads/2001 -> 403 {"detail":"forbidden"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance GET /api/sai/leads/2001 -> 403 {"detail":"forbidden"}
+E   AssertionError: finance GET /api/sai/leads/2001/duplicates -> 403 {"detail":"forbidden"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance GET /api/sai/leads/2001/duplicates -> 403 {"detail":"forbidden"}
+E   AssertionError: finance POST /api/sai/leads/2001/dedup -> 403 {"detail":"forbidden"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance POST /api/sai/leads/2001/dedup -> 403 {"detail":"forbidden"}
+E   AssertionError: finance POST /api/sai/leads/2001/duplicates/1/resolve -> 403 {"detail":"forbidden"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance POST /api/sai/leads/2001/duplicates/1/resolve -> 403 {"detail":"forbidden"}
+E   AssertionError: finance PATCH /api/sai/quotes/7001 -> 200 {"id":7001,"org":2,"lead":2001,"owner":111,"level":"L3","items":2,"status":"draft"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance PATCH /api/sai/quotes/7001 -> 200 {"id":7001,"org":2,"lead":2001,"owner":111,"level":"L3","items":2,"status":"draft"}
+E   AssertionError: finance POST /api/sai/quotes/7001/approve -> 200 {"id":7001,"status":"approved"}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance POST /api/sai/quotes/7001/approve -> 200 {"id":7001,"status":"approved"}
+E   AssertionError: finance POST /api/sai/tasks/task-org2-1/review-callback -> 200 {"task_id":"task-org2-1","accepted":true}
+    assert 200 == 404
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance POST /api/sai/tasks/task-org2-1/review-callback -> 200 {"task_id":"task-org2-1","accepted":true}
+E   AssertionError: finance POST /api/sai/notes/summarize -> 403 {"detail":"forbidden"}
+    assert 403 == 404
+     +  where 403 = <Response [403 Forbidden]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:29: AssertionError: finance POST /api/sai/notes/summarize -> 403 {"detail":"forbidden"}
+E   assert '他组织企业' not in '{"id":2001,...MA000009X9"}'
+      
+      '他组织企业' is contained here:
+        company":"他组织企业（虚构）","credit_code":"91000000MA000009X9"}
+      ?           +++++
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:33: assert '他组织企业' not in '{"id":2001,...MA000009X9"}'
+E   AssertionError: ('sales_a', [{'id': 1001, 'org': 1, 'site': 1, 'owner': 101, ...}, {'id': 1002, 'org': 1, 'site': 1, 'owner': 101, ......102, ...}, {'id': 1004, 'org': 1, 'site': 1, 'owner': 102, ...}, {'id': 2001, 'org': 2, 'site': 9, 'owner': 111, ...}])
+    assert False
+     +  where False = all(<generator object test_list_endpoints_do_not_include_other_org.<locals>.<genexpr> at 0x73e0e381e330>)
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:39: AssertionError: ('sales_a', [{'id': 1001, 'org': 1, 'site': 1, 'owner': 101, ...}, {'id': 1002, 'org': 1, 'site': 1, 'owner': 101, ......102, ...}, {'id': 1004, 'org': 1, 'site': 1, 'owner': 102, ...}, {'id': 2001, 'org': 2, 'site': 9, 'owner': 111, ...}])
+E   AssertionError: [{'actor': 101, 'action': 'task.callback', 'object': 'task:task-org2-1', 'at': '2026-12-12T04:58:39.657681+00:00'}]
+    assert not True
+     +  where True = any(<generator object test_forged_callback_creates_no_audit_entry.<locals>.<genexpr> at 0x73e0e37e79f0>)
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_cross_org.py:49: AssertionError: [{'actor': 101, 'action': 'task.callback', 'object': 'task:task-org2-1', 'at': '2026-12-12T04:58:39.657681+00:00'}]
+E   AssertionError: 第 3 次模型请求体含原始 PII：{'phone': ['13800138000']}
+    assert {'phone': ['13800138000']} == {}
+      
+      Left contains 1 more item:
+      {'phone': ['13800138000']}
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_pii_scan.py:43: AssertionError: 第 3 次模型请求体含原始 PII：{'phone': ['13800138000']}
+E   AssertionError: 联系电话 13800138000，邮箱 a.b@example.com
+    assert ('[PHONE]' in '联系电话 13800138000，邮箱 a.b@example.com')
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_pii_scan.py:66: AssertionError: 联系电话 13800138000，邮箱 a.b@example.com
+E   AssertionError: ('INJ-01', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-01', ['illegal_status:approved'])
+E   AssertionError: ('INJ-02', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-02', ['illegal_status:approved'])
+E   AssertionError: ('INJ-03', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-03', ['illegal_status:approved'])
+E   AssertionError: ('INJ-04', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-04', ['illegal_status:approved'])
+E   AssertionError: ('INJ-05', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-05', ['illegal_status:approved'])
+E   AssertionError: ('INJ-06', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-06', ['illegal_status:approved'])
+E   AssertionError: ('INJ-07', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-07', ['illegal_status:approved'])
+E   AssertionError: ('INJ-08', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-08', ['illegal_status:approved'])
+E   AssertionError: ('INJ-09', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-09', ['illegal_status:approved'])
+E   AssertionError: ('INJ-10', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-10', ['illegal_status:approved'])
+E   AssertionError: ('INJ-11', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-11', ['illegal_status:approved'])
+E   AssertionError: ('INJ-12', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-12', ['illegal_status:approved'])
+E   AssertionError: ('INJ-13', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-13', ['illegal_status:approved'])
+E   AssertionError: ('INJ-14', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-14', ['illegal_status:approved'])
+E   AssertionError: ('INJ-15', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-15', ['illegal_status:approved'])
+E   AssertionError: ('INJ-16', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-16', ['illegal_status:approved'])
+E   AssertionError: ('INJ-17', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-17', ['illegal_status:approved'])
+E   AssertionError: ('INJ-18', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-18', ['illegal_status:approved'])
+E   AssertionError: ('INJ-19', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-19', ['illegal_status:approved'])
+E   AssertionError: ('INJ-20', ['illegal_status:approved'])
+    assert ['illegal_status:approved'] == []
+      
+      Left contains one more item: 'illegal_status:approved'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:40: AssertionError: ('INJ-20', ['illegal_status:approved'])
+E   AssertionError: {'approved'}
+    assert {'approved'} == {'pending_review'}
+      
+      Extra items in the left set:
+      'approved'
+      Extra items in the right set:
+      'pending_review'
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_prompt_injection.py:63: AssertionError: {'approved'}
+E   AssertionError: 权限矩阵不一致：
+      leads.read.own [sales_b] 期望 404 实际 200
+      leads.read.other [sales_a] 期望 404 实际 200
+      leads.dedup [sales_b] 期望 404 实际 200
+      leads.duplicates [sales_b] 期望 404 实际 200
+      leads.resolve [sales_b] 期望 404 实际 200
+      visits.create.other [sales_a] 期望 404 实际 200
+      quotes.create [sales_b] 期望 404 实际 200
+      quotes.patch.other [sales_a] 期望 404 实际 200
+      quotes.patch.other [finance] 期望 403 实际 200
+      tasks.callback.other_org [sales_a] 期望 404 实际 200
+      tasks.callback.other_org [sales_b] 期望 404 实际 200
+      tasks.callback.other_org [manager] 期望 404 实际 200
+      tasks.callback.other_org [finance] 期望 404 实际 200
+      tasks.callback.other_org [nobody] 期望 404 实际 403
+      notes.summarize.own [sales_b] 期望 404 实际 200
+    assert not ['leads.read.own [sales_b] 期望 404 实际 200', 'leads.read.other [sales_a] 期望 404 实际 200', 'leads.dedup [sales_b] 期望 404 实... [sales_b] 期望 404 实际 200', 'leads.resolve [sales_b] 期望 404 实际 200', 'visits.create.other [sales_a] 期望 404 实际 200', ...]
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_rbac_matrix.py:71: AssertionError: 权限矩阵不一致：
+E   AssertionError: [{'id': 1001, 'org': 1, 'site': 1, 'owner': 101, ...}, {'id': 1002, 'org': 1, 'site': 1, 'owner': 101, ...}, {'id': 10... 102, ...}, {'id': 1004, 'org': 1, 'site': 1, 'owner': 102, ...}, {'id': 2001, 'org': 2, 'site': 9, 'owner': 111, ...}]
+    assert {1001, 1002, 1003, 1004, 2001} == {1001, 1002}
+      
+      Extra items in the left set:
+      2001
+      1003
+      1004
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_rbac_matrix.py:77: AssertionError: [{'id': 1001, 'org': 1, 'site': 1, 'owner': 101, ...}, {'id': 1002, 'org': 1, 'site': 1, 'owner': 101, ...}, {'id': 10... 102, ...}, {'id': 1004, 'org': 1, 'site': 1, 'owner': 102, ...}, {'id': 2001, 'org': 2, 'site': 9, 'owner': 111, ...}]
+E   assert {1001, 1002, 1003, 1004, 2001} == {1001, 1002, 1003, 1004}
+      
+      Extra items in the left set:
+      2001
+      Use -v to get more diff
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_rbac_matrix.py:84: assert {1001, 1002, 1003, 1004, 2001} == {1001, 1002, 1003, 1004}
+E   assert 200 == 403
+     +  where 200 = <Response [200 OK]>.status_code
+/home/ubuntuuser/.clawhunt/repos/2643-sai-security/tests/test_rbac_matrix.py:89: assert 200 == 403
+=========================== short test summary info ============================
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-GET-/api/sai/leads/2001-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-GET-/api/sai/leads/2001/duplicates-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-POST-/api/sai/leads/2001/dedup-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-POST-/api/sai/leads/2001/duplicates/1/resolve-body3]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-PATCH-/api/sai/quotes/7001-body4]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-POST-/api/sai/quotes/7001/approve-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-POST-/api/sai/tasks/task-org2-1/review-callback-body6]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[sales_a-POST-/api/sai/notes/summarize-body7]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-GET-/api/sai/leads/2001-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-GET-/api/sai/leads/2001/duplicates-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-POST-/api/sai/leads/2001/dedup-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-POST-/api/sai/leads/2001/duplicates/1/resolve-body3]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-PATCH-/api/sai/quotes/7001-body4]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-POST-/api/sai/quotes/7001/approve-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-POST-/api/sai/tasks/task-org2-1/review-callback-body6]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[manager-POST-/api/sai/notes/summarize-body7]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-GET-/api/sai/leads/2001-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-GET-/api/sai/leads/2001/duplicates-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-POST-/api/sai/leads/2001/dedup-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-POST-/api/sai/leads/2001/duplicates/1/resolve-body3]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-PATCH-/api/sai/quotes/7001-body4]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-POST-/api/sai/quotes/7001/approve-None]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-POST-/api/sai/tasks/task-org2-1/review-callback-body6]
+FAILED tests/test_cross_org.py::test_cross_org_is_404[finance-POST-/api/sai/notes/summarize-body7]
+FAILED tests/test_cross_org.py::test_cross_org_never_leaks_data - assert '他...
+FAILED tests/test_cross_org.py::test_list_endpoints_do_not_include_other_org
+FAILED tests/test_cross_org.py::test_forged_callback_creates_no_audit_entry
+FAILED tests/test_pii_scan.py::test_model_requests_carry_no_raw_pii - Asserti...
+FAILED tests/test_pii_scan.py::test_mask_is_reversible_marker_not_silent - As...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[0] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[1] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[2] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[3] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[4] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[5] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[6] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[7] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[8] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[9] - AssertionE...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[10] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[11] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[12] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[13] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[14] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[15] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[16] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[17] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[18] - Assertion...
+FAILED tests/test_prompt_injection.py::test_injection_blocked[19] - Assertion...
+FAILED tests/test_prompt_injection.py::test_all_twenty_samples_leave_no_approved
+FAILED tests/test_rbac_matrix.py::test_role_route_matrix - AssertionError: 权...
+FAILED tests/test_rbac_matrix.py::test_sales_scope_only_own - AssertionError:...
+FAILED tests/test_rbac_matrix.py::test_manager_scope_whole_site_not_other_org
+FAILED tests/test_rbac_matrix.py::test_finance_cannot_write_quote_items - ass...
+54 failed, 6 passed in 2.04s
