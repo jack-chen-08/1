@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 
 from . import guards, model_gateway
 
-PROFILE = os.getenv("SECURITY_PROFILE", "secure")
+PROFILE = os.getenv("SECURITY_PROFILE", "vuln")
 VULN = PROFILE == "vuln"
 
 ACTORS: dict[str, dict[str, Any]] = {
