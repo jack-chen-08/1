@@ -1,0 +1,6 @@
+# 业务过期码 ERR_LINK_EXPIRED => true
+# 链接接口 403 => true
+# message 含 expired => true
+# 微信 10004(格式) 不作为过期 => false
+# 微信 10004 作为可疑失效 => true
+# 微信 10002 作为可疑失效 => true

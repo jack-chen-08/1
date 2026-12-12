@@ -1,7 +1,7 @@
 'use strict';
 /**
  * 2660 小程序全局播放器服务 —— 状态机 + 后台音频封装 + 播放队列
- * 说明：宿主（wx.createBackgroundAudioManager）通过 adapter 注入，便于在 Node 下单测。
+ * 说明：宿主（wx.getBackgroundAudioManager）通过 adapter 注入，便于在 Node 下单测。
  * 状态：idle / loading / playing / paused / ended / error（6 态，转换表显式声明）
  */
 const STATES = ['idle', 'loading', 'playing', 'paused', 'ended', 'error'];
@@ -16,6 +16,7 @@ const ALLOWED = {
 };
 
 const STORE_KEY = 'player_report_retry';
+const MAX_EXPIRY_RETRIES = 2;
 
 class PlayerError extends Error {
   constructor(code, msg) {
@@ -25,10 +26,22 @@ class PlayerError extends Error {
   }
 }
 
+// 过期判定：优先认业务侧过期标识（播放链接接口 401/403、ERR_LINK_EXPIRED、message 含 expired/过期），
+// 不把微信侧 10004（格式错误）当成"过期"——那是误判，会掩盖真实格式问题。
+const EXPIRY_CODES = new Set(['ERR_LINK_EXPIRED', 'LINK_EXPIRED', 'EXPIRED', 401, 403]);
+
 function isLinkExpired(err) {
   if (!err) return false;
   const code = err.code ?? err.errCode;
-  return code === 10004 || code === 'ERR_LINK_EXPIRED' || /expired/i.test(String(err.message || ''));
+  if (EXPIRY_CODES.has(code)) return true;
+  return /expired|expire|失效|过期|token.{0,4}invalid/i.test(String(err.message || ''));
+}
+
+// 微信侧 10002（网络）/10004（格式）：可能掩盖"链接失效"，按可疑失效处理——先重取链接续播，
+// 仍失败才落 error，避免把可恢复失效当终态。
+function isSuspectExpiry(err) {
+  const code = err && (err.code ?? err.errCode);
+  return code === 10002 || code === 10004;
 }
 
 class Player {
@@ -39,6 +52,7 @@ class Player {
     this.state = 'idle';
     this.track = null;
     this.position = 0;
+    this.expiryRetries = 0;
   }
 
   _go(next) {
@@ -66,7 +80,8 @@ class Player {
 
   async play(track) {
     if (!track || !track.id) throw new PlayerError('INVALID_TRACK');
-    if (track.source_kind === 'external_embed') {
+    const mode = track.hosting_mode || track.source_kind;
+    if (mode === 'external_embed') {
       // 外链节目由宿主容器播放：立即拒绝，且不得触碰后台音频通道
       throw new PlayerError('EXTERNAL_HOSTED', 'external_embed 不走后台音频');
     }
@@ -120,12 +135,19 @@ class Player {
   async onError(err) {
     this._syncPosition();
     if (isLinkExpired(err)) return this._resumeAfterExpiry();
+    if (isSuspectExpiry(err)) return this._resumeAfterExpiry(err);
     if (this.state !== 'error') this._go('error');
     throw err;
   }
 
-  async _resumeAfterExpiry() {
+  /** 重取播放链接并从原位置续播；最多重试 2 次，用尽后落 error 态并抛出重试耗尽 */
+  async _resumeAfterExpiry(cause) {
     if (!this.track) throw new PlayerError('NO_TRACK');
+    if (this.expiryRetries >= MAX_EXPIRY_RETRIES) {
+      if (this.state !== 'error') this._go('error');
+      throw new PlayerError('EXPIRY_RETRY_EXHAUSTED', '续播重试已达 ' + MAX_EXPIRY_RETRIES + ' 次');
+    }
+    this.expiryRetries += 1;
     const at = this.position;
     this._toLoading();
     try {
@@ -135,10 +157,15 @@ class Player {
       if (typeof this.host.seek === 'function') this.host.seek(at);
       this._syncPosition();
       this._go('playing');
-      return { resumed: true, position: this.position, drift: Math.abs(this.position - at) };
+      const attempt = this.expiryRetries;
+      this.expiryRetries = 0;   // 续播成功即清零：下一次过期重新享有 2 次额度
+      return { resumed: true, position: this.position, drift: Math.abs(this.position - at), attempt, cause };
     } catch (e) {
-      this._go('error');
-      throw e;
+      if (this.expiryRetries >= MAX_EXPIRY_RETRIES) {
+        this._go('error');
+        throw new PlayerError('EXPIRY_RETRY_EXHAUSTED', '续播重试已达 ' + MAX_EXPIRY_RETRIES + ' 次');
+      }
+      return this._resumeAfterExpiry(cause);   // 未用尽额度：再取一次链接
     }
   }
 
@@ -177,4 +204,12 @@ class Player {
   }
 }
 
-module.exports = { Player, PlayerError, STATES, ALLOWED, STORE_KEY, isLinkExpired };
+// 单例：全局唯一播放通道，各页面 / 迷你播放器共用同一实例
+let _singleton = null;
+function getPlayer(host, opts) {
+  if (!_singleton) _singleton = new Player(host, opts);
+  return _singleton;
+}
+
+module.exports = { Player, PlayerError, STATES, ALLOWED, STORE_KEY, MAX_EXPIRY_RETRIES,
+  isLinkExpired, isSuspectExpiry, getPlayer };

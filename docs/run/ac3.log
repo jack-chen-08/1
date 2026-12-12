@@ -2,7 +2,7 @@ TAP version 13
 # Subtest: AC3 上报失败落缓存，下次成功后补发并清空
 ok 1 - AC3 上报失败落缓存，下次成功后补发并清空
   ---
-  duration_ms: 1.8451
+  duration_ms: 2.2336
   type: 'test'
   ...
 1..1
@@ -13,4 +13,4 @@ ok 1 - AC3 上报失败落缓存，下次成功后补发并清空
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 63.3725
+# duration_ms 70.735502

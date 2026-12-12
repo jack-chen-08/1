@@ -2,45 +2,39 @@ TAP version 13
 # Subtest: AC1 六态转换全覆盖，非法转换被拒
 ok 1 - AC1 六态转换全覆盖，非法转换被拒
   ---
-  duration_ms: 3.2776
+  duration_ms: 2.6855
   type: 'test'
   ...
 # Subtest: AC2 播放链接过期后自动续播，position 误差 ≤1 秒
 ok 2 - AC2 播放链接过期后自动续播，position 误差 ≤1 秒
   ---
-  duration_ms: 1.4758
+  duration_ms: 0.7289
   type: 'test'
   ...
 # Subtest: AC3 上报失败落缓存，下次成功后补发并清空
 ok 3 - AC3 上报失败落缓存，下次成功后补发并清空
   ---
-  duration_ms: 0.5498
+  duration_ms: 1.5043
   type: 'test'
   ...
 # Subtest: AC4 external_embed 抛 EXTERNAL_HOSTED 且不碰后台音频接口
 ok 4 - AC4 external_embed 抛 EXTERNAL_HOSTED 且不碰后台音频接口
   ---
-  duration_ms: 0.3227
+  duration_ms: 0.2672
   type: 'test'
   ...
-1..4
-# tests 4
+# Subtest: 附加：防御性分支（单例、无缓存接口、多条目补发顺序、非法入参）
+ok 5 - 附加：防御性分支（单例、无缓存接口、多条目补发顺序、非法入参）
+  ---
+  duration_ms: 0.7165
+  type: 'test'
+  ...
+1..5
+# tests 5
 # suites 0
-# pass 4
+# pass 5
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 80.681602
-# start of coverage report
-# ------------------------------------------------------------------
-# file            | line % | branch % | funcs % | uncovered lines
-# ------------------------------------------------------------------
-# src             |        |          |         | 
-#  player.js      |  96.11 |    68.00 |  100.00 | 82-84 133 140-142
-# test            |        |          |         | 
-#  player.test.js | 100.00 |   100.00 |   93.75 | 
-# ------------------------------------------------------------------
-# all files       |  97.72 |    81.18 |   95.83 | 
-# ------------------------------------------------------------------
-# end of coverage report
+# duration_ms 69.546003
